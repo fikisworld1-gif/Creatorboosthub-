@@ -18,9 +18,11 @@
       --emerald: #22C55E;
       --emerald-dim: rgba(34, 197, 94, 0.14);
       --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --danger: #EF4444;
+      --danger-dim: rgba(239, 68, 68, 0.12);
       --text: #F5F5F7;
       --muted: #8E8E98;
-      --danger: #EF4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -31,14 +33,14 @@
 
     /* SIDEBAR */
     .sidebar {
-      width: 248px; flex-shrink: 0; background: #0E0E12;
+      width: 256px; flex-shrink: 0; background: #0E0E12;
       border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; padding: 22px 14px;
+      display: flex; flex-direction: column; padding: 20px 14px;
       position: sticky; top: 0; height: 100vh; overflow-y: auto;
     }
     .brand {
       display: flex; align-items: center; gap: 11px;
-      padding: 0 6px 18px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+      padding: 0 6px 16px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
     }
     .logo-mark {
       width: 36px; height: 36px; border-radius: 9px;
@@ -46,88 +48,109 @@
       display: grid; place-items: center;
       font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--gold);
     }
-    .brand-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text); }
+    .brand-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; }
     .brand-sub { font-size: 0.62rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
     .nav-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 10px 10px 6px; }
     .nav-btn {
-      display: flex; align-items: center; gap: 10px; width: 100%;
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
       background: transparent; border: 1px solid transparent; color: var(--muted);
-      padding: 10px 12px; border-radius: 9px; cursor: pointer; font-size: 0.86rem; font-weight: 500;
+      padding: 10px 12px; border-radius: 9px; cursor: pointer; font-size: 0.85rem; font-weight: 500;
       text-align: left; margin-bottom: 3px; transition: 0.15s;
     }
     .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
     .nav-btn.active { background: var(--gold-dim); color: var(--gold); border-color: rgba(212,175,55,0.28); }
-    .sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.72rem; color: var(--muted); }
+    .nav-badge {
+      font-size: 0.62rem; padding: 2px 6px; border-radius: 999px;
+      background: rgba(212,175,55,0.2); color: var(--gold); font-weight: 700;
+    }
+    .sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.72rem; color: var(--muted); }
     .streak-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+      padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
     }
-    .streak-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+    .streak-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--gold); }
 
     /* MAIN */
     .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      padding: 14px 28px; border-bottom: 1px solid var(--border); background: rgba(10,10,12,0.85);
+      padding: 13px 26px; border-bottom: 1px solid var(--border); background: rgba(10,10,12,0.88);
       position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px);
     }
-    .series-select-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .series-select-wrap { display: flex; align-items: center; gap: 9px; font-size: 0.73rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
     select, input, textarea {
       font-family: inherit; background: var(--card-elevated); color: var(--text);
       border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; font-size: 0.85rem;
     }
     select:focus, input:focus, textarea:focus { outline: none; border-color: var(--gold); }
-    .top-badges { display: flex; align-items: center; gap: 10px; }
+    .top-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .pill-status {
-      font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+      font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
       padding: 5px 10px; border-radius: 999px; background: var(--emerald-dim); color: var(--emerald);
       border: 1px solid rgba(34,197,94,0.25);
     }
-    .content { max-width: 1040px; width: 100%; margin: 0 auto; padding: 28px 28px 72px; }
+    .content { max-width: 1080px; width: 100%; margin: 0 auto; padding: 26px 26px 76px; }
 
     .kicker { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
-    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 4vw, 2.35rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.91rem; margin-bottom: 20px; max-width: 720px; }
 
     /* BUTTONS */
     .btn {
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; border: 1px solid transparent; transition: 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid transparent; transition: 0.15s;
     }
     .btn-gold { background: var(--gold); color: #0A0A0C; }
     .btn-gold:hover { opacity: 0.9; }
     .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-locked { background: rgba(255,255,255,0.05); color: var(--muted); border-color: var(--border); cursor: not-allowed; }
     .btn-danger { background: transparent; color: var(--danger); border-color: rgba(239,68,68,0.3); padding: 5px 10px; font-size: 0.76rem; }
 
     /* GRIDS & CARDS */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
       display: flex; flex-direction: column; gap: 12px;
     }
     .card:hover { border-color: rgba(212,175,55,0.35); }
+    .card.claimed-card { opacity: 0.62; border-color: rgba(239,68,68,0.22); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; }
+    .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.12rem; font-weight: 600; }
+    .price-tag { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
     .tag {
-      font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+      font-size: 0.63rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
       padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); color: var(--muted); white-space: nowrap;
     }
     .tag.locked { background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(34,197,94,0.25); }
     .tag.gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(212,175,55,0.25); }
-    .meta-row { display: flex; gap: 12px; font-size: 0.78rem; color: var(--muted); }
+    .tag.claimed { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(239,68,68,0.25); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.77rem; color: var(--muted); }
     .mono-box {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; line-height: 1.5;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; line-height: 1.5;
       background: #0B0B0F; border: 1px solid var(--border); border-radius: 8px;
       padding: 11px 12px; color: #D4D4DC; white-space: pre-wrap; word-break: break-word;
     }
+    .package-list { list-style: none; display: grid; gap: 5px; font-size: 0.8rem; color: #D4D4DC; }
+    .package-list li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
     .form-bar {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 18px; margin-bottom: 20px; display: grid; gap: 10px;
     }
     .form-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .form-row > * { flex: 1; min-width: 150px; }
+    .form-row > * { flex: 1; min-width: 145px; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-btn {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer;
+    }
+    .filter-btn.active { background: var(--gold-dim); color: var(--gold); border-color: rgba(212,175,55,0.4); }
+    .notice-banner {
+      background: var(--gold-dim); border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 12px; padding: 12px 15px; font-size: 0.83rem; color: var(--text); margin-bottom: 18px;
+    }
     .toast {
       position: fixed; bottom: 22px; right: 22px; background: var(--gold); color: #0A0A0C;
       font-weight: 600; font-size: 0.82rem; padding: 10px 16px; border-radius: 9px;
@@ -138,8 +161,8 @@
     @media (max-width: 820px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); }
-      .content { padding: 20px 16px 60px; }
-      .topbar { padding: 12px 16px; }
+      .content { padding: 18px 14px 60px; }
+      .topbar { padding: 12px 14px; }
     }
   </style>
 </head>
@@ -152,11 +175,24 @@
         <div class="brand-sub">FADET · Showrunner OS</div>
       </div>
     </div>
-    <div class="nav-label">Workspace</div>
-    <button class="nav-btn active" data-view="vault" onclick="setView('vault')">◈ &nbsp;Series Vault</button>
-    <button class="nav-btn" data-view="cast" onclick="setView('cast')">◉ &nbsp;Cast &amp; Identity</button>
-    <button class="nav-btn" data-view="locations" onclick="setView('locations')">▣ &nbsp;Locations &amp; Props</button>
-    <button class="nav-btn" data-view="builder" onclick="setView('builder')">⚡ &nbsp;Episode Shot Builder</button>
+
+    <div class="nav-label">Start Here</div>
+    <button class="nav-btn active" data-view="vault" onclick="setView('vault')">
+      <span>◈ &nbsp;My Shows</span>
+    </button>
+    <button class="nav-btn" data-view="store" onclick="setView('store')">
+      <span>★ &nbsp;Story Vault (1-of-1)</span>
+      <span class="nav-badge" id="storeCountBadge">4</span>
+    </button>
+
+    <div class="nav-label">Build &amp; Lock</div>
+    <button class="nav-btn" data-view="cast" onclick="setView('cast')"><span>◉ &nbsp;Cast &amp; Outfits</span></button>
+    <button class="nav-btn" data-view="locations" onclick="setView('locations')"><span>▣ &nbsp;Rooms &amp; Props</span></button>
+    <button class="nav-btn" data-view="builder" onclick="setView('builder')"><span>⚡ &nbsp;Episode Builder</span></button>
+
+    <div class="nav-label">Growth Tools</div>
+    <button class="nav-btn" data-view="tools" onclick="setView('tools')"><span>✦ &nbsp;Inspo, Flop Fix &amp; Streak</span></button>
+
     <div class="sidebar-footer">
       <div class="streak-box">
         <div>
@@ -165,44 +201,149 @@
         </div>
         <button class="btn btn-ghost" style="padding:4px 8px;font-size:0.72rem;" onclick="bumpStreak()">+1</button>
       </div>
-      <div>Saved locally · $0 Free MVP</div>
+      <div>Free Render Test · Saves locally</div>
     </div>
   </aside>
 
   <div class="main">
     <div class="topbar">
       <div class="series-select-wrap">
-        <span>Active Series:</span>
+        <span>Active Show:</span>
         <select id="seriesSelect" onchange="switchSeries(this.value)"></select>
       </div>
       <div class="top-badges">
-        <span class="pill-status">● Zero-Drift Lock Active</span>
-        <button class="btn btn-gold" onclick="setView('builder')">+ Build Shot</button>
+        <span class="pill-status">● Zero-Drift Lock On</span>
+        <button class="btn btn-gold" onclick="setView('store')">★ Claim 1-of-1 Story</button>
       </div>
     </div>
     <div class="content" id="appRoot"></div>
   </div>
 
-  <div class="toast" id="toast">Copied to clipboard!</div>
+  <div class="toast" id="toast">Done!</div>
 
   <script>
     const DEFAULT_DATA = {
       activeSeriesId: 'nv-1',
       streak: 12,
+      storeFilter: 'all',
       series: [
         {
           id: 'nv-1',
+          source: 'My Original Show',
           title: 'New Venree: Maison Vex',
           genre: 'Luxury Fashion Thriller',
           aspect: '16:9 / 9:16 Cinematic',
-          styleLock: '35mm indie-film grain, deep burgundy, obsidian black & champagne gold, semi-realistic cinematic AI lighting'
+          styleLock: '35mm indie-film grain, deep burgundy, obsidian black & champagne gold, semi-realistic cinematic lighting'
         },
         {
           id: 'fw-1',
+          source: 'My Original Show',
           title: "Fiki's World",
           genre: 'Episodic Drama',
           aspect: '9:16 Vertical',
           styleLock: 'Warm natural key light, crisp skin texture, clean modern interiors, subtle film contrast'
+        }
+      ],
+      storeItems: [
+        {
+          id: 'pack-1',
+          type: 'Full Package',
+          price: '$49',
+          title: 'The Glass Penthouse',
+          genre: 'Billionaire Mystery',
+          hook: 'A ghostwriter finds her own signature on a contract for a company that vanished in 2019.',
+          status: 'available',
+          claimedBy: null,
+          aspect: '9:16 Vertical',
+          styleLock: 'Cold rain-on-glass blue reflections, warm amber desk lamps, 35mm cinema grain, quiet-luxury wardrobe',
+          includes: [
+            '3 Locked Characters (Identity + Outfits + Voice)',
+            '2 Locked Rooms & Props (Penthouse Desk, Glass Key)',
+            'Pre-written Episode 1 & 2 Shot Prompts',
+            'Reference Image Slot Pack (Ready for Kling / Flow)'
+          ],
+          cast: [
+            { name: 'Elena Cole', role: 'Lead Ghostwriter', voice: 'Composed, fast, curious', identity: 'Woman, 24, tailored camel trench over black knit, sleek low bun, minimalist gold hoops, intense focus', wardrobe: 'Day: camel trench | Night: matte black silk slip blazer' },
+            { name: 'Victor Hale', role: 'Elusive Founder', voice: 'Deep, unhurried, cryptic', identity: 'Man, 32, charcoal double-breasted suit, sharp jawline, silver cufflinks, calm unreadable gaze', wardrobe: 'Signature: dark charcoal suit, black cashmere turtleneck' }
+          ],
+          locations: [
+            { name: 'Penthouse Office', type: 'Location', lock: 'Floor-to-ceiling rain-streaked glass overlooking night skyline, walnut desk, single amber lamp', rules: 'Keep skyline blue on right, amber lamp on left. No harsh overhead light.' }
+          ],
+          shots: [
+            { episode: 'Ep. 1 — The Signature', action: 'Elena slides the yellowing folder across the desk. Victor recognizes the signature and stops breathing.' }
+          ]
+        },
+        {
+          id: 'pack-2',
+          type: 'Full Package',
+          price: '$59',
+          title: 'Velvet Runways',
+          genre: 'High-Fashion Drama',
+          hook: 'Two rival stylists inherit the same failing couture house — and only one can keep the doors open.',
+          status: 'available',
+          claimedBy: null,
+          aspect: '9:16 Vertical',
+          styleLock: 'High-contrast Parisian runway flash, matte obsidian shadows, champagne gold trim, editorial grain',
+          includes: [
+            '2 Locked Rival Leads + 1 Mentor',
+            'Backstage Runway & Atelier Locks',
+            'Ready-to-Post Episode 1–3 Hook Scripts',
+            '1-of-1 Exclusive Rights (Removed once claimed)'
+          ],
+          cast: [
+            { name: 'Nadia Laurent', role: 'Co-Heir / Designer', voice: 'Sharp, poetic, guarded', identity: 'Black woman, 23, sculpted cornrows swept back, structured ivory blazer, pearl ear cuff', wardrobe: 'Atelier: ivory blazer | Runway: draped black velvet gown' },
+            { name: 'Camille Ross', role: 'Rival Heir', voice: 'Silky, competitive, crisp', identity: 'Woman, 25, glossy dark bob, oxblood leather coat, oversized tortoiseshell sunglasses', wardrobe: 'Signature: oxblood coat, stiletto boots' }
+          ],
+          locations: [
+            { name: 'Maison Atelier', type: 'Location', lock: 'Long cutting table covered in silk bolts, tall mirrored walls, warm tungsten pendants', rules: 'Keep mirrors behind actors. No cluttered background extras.' }
+          ],
+          shots: [
+            { episode: 'Ep. 1 — One Key, Two Names', action: 'Nadia and Camille arrive at the locked atelier door at the exact same second and realize their keys are identical.' }
+          ]
+        },
+        {
+          id: 'pack-3',
+          type: 'Storyline Only',
+          price: '$19',
+          title: 'Midnight Diner Club',
+          genre: 'Cozy Mystery',
+          hook: 'Every Friday at 2 AM, strangers leave one secret on a receipt — until someone reads the wrong table.',
+          status: 'available',
+          claimedBy: null,
+          aspect: '9:16 Vertical',
+          styleLock: 'Warm neon diner glow, soft rain bokeh outside window, nostalgic 1990s film warmth',
+          includes: [
+            'Full 5-Episode Story Outline',
+            '1 Starter Diner Booth Room Lock',
+            '1-of-1 Exclusive Rights (Removed once claimed)'
+          ],
+          cast: [
+            { name: 'Devon Brooks', role: 'Night Waiter', voice: 'Warm, dry humor, observant', identity: 'Man, 22, crisp white apron over dark tee, silver wristwatch, calm tired smile', wardrobe: 'Shift: classic black & white diner uniform' }
+          ],
+          locations: [
+            { name: 'Corner Booth #4', type: 'Location', lock: 'Red vinyl booth under flickering warm pendant light, rain running down neon-lit window', rules: 'Keep coffee mug and crumpled receipt centered on table.' }
+          ],
+          shots: [
+            { episode: 'Ep. 1 — The Wrong Receipt', action: 'Devon wipes down Booth #4 and flips over a receipt with a warning written in red ink.' }
+          ]
+        },
+        {
+          id: 'pack-4',
+          type: 'Full Package',
+          price: '$79',
+          title: 'Crown of Glass',
+          genre: 'Royal Thriller',
+          hook: 'The heiress fakes her disappearance — only to watch her family fight over her empty throne online.',
+          status: 'claimed',
+          claimedBy: 'Another Creator (Locked)',
+          aspect: '16:9 / 9:16 Cinematic',
+          styleLock: 'Marble grand hall shadows, gilded bronze highlights, cold moonlight beams, crisp skin detail',
+          includes: [
+            '4 Locked Characters + Palace Guards',
+            '3 Royal Halls & Crown Prop Locks',
+            'Claimed — No longer available to anyone else'
+          ],
+          cast: [], locations: [], shots: []
         }
       ],
       cast: [
@@ -217,12 +358,6 @@
           identity: 'Mature aristocratic woman, sharp cheekbones, silver-streaked chignon, burgundy silk lapel, pearl drop earrings, cold calculating expression',
           wardrobe: 'Signature Look: deep oxblood wool coat, black leather gloves',
           voice: 'Measured, icy, theatrical poise'
-        },
-        {
-          id: 'c3', seriesId: 'nv-1', name: 'Luca Vex', role: 'Rival Heir',
-          identity: 'Charismatic young man, tailored charcoal turtleneck, subtle jawline stubble, silver signet ring, guarded eyes',
-          wardrobe: 'Evening Look: structured black overcoat over charcoal knit',
-          voice: 'Smooth, hesitant, layered tension'
         }
       ],
       locations: [
@@ -232,12 +367,7 @@
           rules: 'Do NOT change desk orientation. Keep burgundy curtains on the left. No bright daylight.'
         },
         {
-          id: 'l2', seriesId: 'nv-1', name: 'The Basement Gate', type: 'Location',
-          lock: 'Heavy matte-black wrought iron gate at the bottom of damp stone stairs, single warm flickering sconce on right wall, shallow depth of field',
-          rules: 'Keep iron pattern symmetrical. Maintain misty cold blue rim light behind the gate.'
-        },
-        {
-          id: 'l3', seriesId: 'nv-1', name: 'The Ledger', type: 'Prop',
+          id: 'l2', seriesId: 'nv-1', name: 'The Ledger', type: 'Prop',
           lock: 'Thick oxblood leather-bound ledger with tarnished gold corner brackets and embossed VEX monogram, cream aged pages',
           rules: 'Always keep gold clasp facing viewer when closed.'
         }
@@ -248,58 +378,95 @@
           castIds: ['c1', 'c2'], locId: 'l1',
           action: 'Fiki places The Ledger silently onto the marble desk. Madame Vex looks down without flinching, eyes narrowing.',
           status: 'Drift Check Passed'
-        },
-        {
-          id: 's2', seriesId: 'nv-1', episode: 'Ep. 2 — The Basement Gate',
-          castIds: ['c1', 'c3'], locId: 'l2',
-          action: 'Luca holds the wrought-iron gate slightly ajar while Fiki steps into the flickering sconce light.',
-          status: 'Draft'
         }
       ]
     };
 
-    const STORE_KEY = 'fadet_continuity_locker_v1';
-    function loadDB() {
+    const STORE_KEY = 'fadet_continuity_locker_v2';
+    let db = (() => {
       const raw = localStorage.getItem(STORE_KEY);
       return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-    let db = loadDB();
+    })();
     let currentView = 'vault';
 
     function saveDB() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 1800);
+      setTimeout(() => el.classList.remove('show'), 2000);
     }
-    function copyText(txt, label = 'Copied to clipboard!') {
-      navigator.clipboard.writeText(txt).then(() => toast(label));
-    }
-    function bumpStreak() { db.streak += 1; saveDB(); render(); toast(`Streak updated: ${db.streak} days!`); }
+    function copyText(txt, label = 'Copied!') { navigator.clipboard.writeText(txt).then(() => toast(label)); }
+    function bumpStreak() { db.streak += 1; saveDB(); render(); toast(`Streak: ${db.streak} days!`); }
     function switchSeries(id) { db.activeSeriesId = id; saveDB(); render(); }
+    function setStoreFilter(f) { db.storeFilter = f; saveDB(); render(); }
     function setView(v) {
       currentView = v;
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
       render();
     }
-
     function activeSeries() { return db.series.find(s => s.id === db.activeSeriesId) || db.series[0]; }
 
     function buildPrompt(shot) {
       const s = activeSeries();
-      const castList = db.cast.filter(c => shot.castIds.includes(c.id));
+      const castList = db.cast.filter(c => (shot.castIds || []).includes(c.id));
       const loc = db.locations.find(l => l.id === shot.locId);
-      const lines = [
+      return [
         `[STYLE LOCK]: ${s.styleLock} | Aspect: ${s.aspect}`,
-        loc ? `[${loc.type.toUpperCase()} LOCK — ${loc.name}]: ${loc.lock}. RULES: ${loc.rules}` : '',
-        ...castList.map(c => `[CAST LOCK — ${c.name}]: ${c.identity}. Wardrobe: ${c.wardrobe}. Voice: ${c.voice}.`),
-        `[ACTION / SHOT]: ${shot.action}`
-      ].filter(Boolean);
-      return lines.join('\n');
+        loc ? `[${loc.type.toUpperCase()} — ${loc.name}]: ${loc.lock}. DO NOT DRIFT: ${loc.rules}` : '',
+        ...castList.map(c => `[CAST — ${c.name}]: ${c.identity}. Wardrobe: ${c.wardrobe}. Voice: ${c.voice}.`),
+        `[ACTION]: ${shot.action}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function claimStory(packId) {
+      const pack = db.storeItems.find(p => p.id === packId);
+      if (!pack || pack.status === 'claimed') return;
+
+      // Lock 1-of-1 so nobody else can pick it
+      pack.status = 'claimed';
+      pack.claimedBy = 'You (Locked 1-of-1)';
+
+      // Copy entire package into "My Shows"
+      const newSeriesId = 'claimed-' + Date.now();
+      db.series.unshift({
+        id: newSeriesId,
+        source: `Claimed 1-of-1 · ${pack.type}`,
+        title: pack.title,
+        genre: pack.genre,
+        aspect: pack.aspect,
+        styleLock: pack.styleLock
+      });
+      const addedCastIds = [];
+      (pack.cast || []).forEach((c, idx) => {
+        const cid = `c-${Date.now()}-${idx}`;
+        addedCastIds.push(cid);
+        db.cast.push({ id: cid, seriesId: newSeriesId, ...c });
+      });
+      let firstLocId = '';
+      (pack.locations || []).forEach((l, idx) => {
+        const lid = `l-${Date.now()}-${idx}`;
+        if (!firstLocId) firstLocId = lid;
+        db.locations.push({ id: lid, seriesId: newSeriesId, ...l });
+      });
+      (pack.shots || []).forEach((sh, idx) => {
+        db.shots.unshift({
+          id: `s-${Date.now()}-${idx}`, seriesId: newSeriesId,
+          episode: sh.episode, castIds: addedCastIds, locId: firstLocId,
+          action: sh.action, status: 'Ready to Generate'
+        });
+      });
+
+      db.activeSeriesId = newSeriesId;
+      saveDB();
+      setView('cast');
+      toast(`"${pack.title}" is now locked 1-of-1 to your account!`);
     }
 
     function render() {
+      const availableCount = db.storeItems.filter(p => p.status === 'available').length;
+      document.getElementById('storeCountBadge').textContent = availableCount;
       document.getElementById('streakText').textContent = `🔥 ${db.streak} Days`;
+
       const sel = document.getElementById('seriesSelect');
       sel.innerHTML = db.series.map(s => `<option value="${s.id}" ${s.id === db.activeSeriesId ? 'selected' : ''}>${s.title}</option>`).join('');
 
@@ -311,16 +478,17 @@
 
       if (currentView === 'vault') {
         root.innerHTML = `
-          <div class="kicker">Screen 01 · Series Vault Dashboard</div>
-          <h1>Your AI Series Vault</h1>
-          <div class="subtitle">Zero face drift. Zero wardrobe drift. Zero room drift across every episode.</div>
+          <div class="kicker">Step 1 · My Shows</div>
+          <h1>Your Show Workspace</h1>
+          <div class="subtitle">Create your own show from scratch below, or open the <strong>Story Vault</strong> to claim a ready-made 1-of-1 storyline that nobody else can buy.</div>
           <div class="form-bar">
+            <div style="font-size:0.78rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">+ Create Your Own Show</div>
             <div class="form-row">
-              <input id="newSeriesTitle" placeholder="New series title (e.g. Velvet Syndicate)" />
-              <input id="newSeriesGenre" placeholder="Genre (e.g. Sci-Fi Drama)" />
-              <button class="btn btn-gold" onclick="addSeries()">+ Add Series</button>
+              <input id="newSeriesTitle" placeholder="Show title (e.g. Velvet Syndicate)" />
+              <input id="newSeriesGenre" placeholder="Genre (e.g. Drama / Mystery)" />
+              <button class="btn btn-gold" onclick="addSeries()">+ Create Show</button>
             </div>
-            <input id="newSeriesStyle" placeholder="Global style lock (e.g. 35mm film grain, moody tungsten, obsidian & gold)" />
+            <input id="newSeriesStyle" placeholder="Visual style look (e.g. 35mm film grain, moody obsidian & gold)" />
           </div>
           <div class="grid-2">
             ${db.series.map(item => {
@@ -330,36 +498,82 @@
               return `
                 <div class="card" style="${item.id === s.id ? 'border-color:rgba(212,175,55,0.55);' : ''}">
                   <div class="card-top">
-                    <div class="card-title">${item.title}</div>
-                    <span class="tag ${item.id === s.id ? 'gold' : ''}">${item.id === s.id ? 'Active' : item.genre}</span>
+                    <div>
+                      <div class="card-title">${item.title}</div>
+                      <div style="font-size:0.74rem;color:var(--muted);">${item.source || 'Original'} · ${item.genre}</div>
+                    </div>
+                    <span class="tag ${item.id === s.id ? 'gold' : 'locked'}">${item.id === s.id ? 'Open' : 'Ready'}</span>
                   </div>
                   <div class="mono-box">${item.styleLock}</div>
                   <div class="meta-row">
                     <span>◉ ${cc} Cast</span>
-                    <span>▣ ${lc} Rooms/Props</span>
-                    <span>⚡ ${sc} Shots</span>
+                    <span>▣ ${lc} Rooms</span>
+                    <span>⚡ ${sc} Episodes</span>
                   </div>
                   <div class="form-row">
-                    <button class="btn btn-gold" onclick="switchSeries('${item.id}');setView('cast')">Open Locker</button>
-                    <button class="btn btn-ghost" onclick="copyText('${item.styleLock.replace(/'/g,"\\'")}', 'Style lock copied!')">Copy Style</button>
+                    <button class="btn btn-gold" onclick="switchSeries('${item.id}');setView('cast')">Open Cast &amp; Rooms</button>
+                    <button class="btn btn-ghost" onclick="copyText('${item.styleLock.replace(/'/g,"\\'")}', 'Style copied!')">Copy Style</button>
                   </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else if (currentView === 'store') {
+        const filtered = db.storeItems.filter(p => {
+          if (db.storeFilter === 'available') return p.status === 'available';
+          if (db.storeFilter === 'package') return p.type === 'Full Package';
+          if (db.storeFilter === 'story') return p.type === 'Storyline Only';
+          return true;
+        });
+        root.innerHTML = `
+          <div class="kicker">Story Vault · 1-of-1 Exclusive Store</div>
+          <h1>Claim a Ready-Made Show</h1>
+          <div class="subtitle">Once a creator claims a storyline or <strong>Full Package</strong>, it is permanently locked to their account and marked <strong>Claimed</strong> so nobody else gets the same show.</div>
+          <div class="notice-banner">
+            <strong>Test Mode Notice:</strong> Right now claiming locks the show in your browser (<em>localStorage</em>) for free testing on Render. When we connect Supabase + Stripe, claiming will lock it globally across every user on the internet.
+          </div>
+          <div class="filter-row">
+            ${[['all','All Items'],['available','Available Only'],['package','Full Packages'],['story','Storyline Only']].map(([k,label]) =>
+              `<button class="filter-btn ${db.storeFilter === k ? 'active' : ''}" onclick="setStoreFilter('${k}')">${label}</button>`
+            ).join('')}
+          </div>
+          <div class="grid-2">
+            ${filtered.map(p => {
+              const isClaimed = p.status === 'claimed';
+              return `
+                <div class="card ${isClaimed ? 'claimed-card' : ''}">
+                  <div class="card-top">
+                    <div>
+                      <span class="tag ${isClaimed ? 'claimed' : (p.type === 'Full Package' ? 'gold' : 'locked')}">${isClaimed ? 'CLAIMED · LOCKED' : p.type}</span>
+                      <div class="card-title" style="margin-top:6px;">${p.title}</div>
+                      <div style="font-size:0.76rem;color:var(--muted);">${p.genre}</div>
+                    </div>
+                    <div class="price-tag">${isClaimed ? 'SOLD' : p.price}</div>
+                  </div>
+                  <div style="font-size:0.86rem;color:#E2E2EA;">"${p.hook}"</div>
+                  <ul class="package-list">
+                    ${p.includes.map(line => `<li>${line}</li>`).join('')}
+                  </ul>
+                  ${isClaimed
+                    ? `<button class="btn btn-locked" disabled>🔒 ${p.claimedBy}</button>`
+                    : `<button class="btn btn-gold" onclick="claimStory('${p.id}')">Claim 1-of-1 Exclusive →</button>`
+                  }
                 </div>`;
             }).join('')}
           </div>`;
       } else if (currentView === 'cast') {
         root.innerHTML = `
-          <div class="kicker">Screen 02 · Cast &amp; Identity Locker</div>
-          <h1>${s.title} — Cast</h1>
-          <div class="subtitle">Lock every character's Immutable Identity String so Kling, Google Flow &amp; Runway keep faces consistent.</div>
+          <div class="kicker">Step 2 · Zero-Drift Cast</div>
+          <h1>${s.title} — Cast &amp; Outfits</h1>
+          <div class="subtitle">Save each character's exact look once so Google Flow, Kling, or Runway never changes their face or outfit.</div>
           <div class="form-bar">
             <div class="form-row">
               <input id="cName" placeholder="Character name" />
               <input id="cRole" placeholder="Role (e.g. Lead / Rival)" />
-              <input id="cVoice" placeholder="Voice & tone tag" />
+              <input id="cVoice" placeholder="Voice & vibe" />
             </div>
-            <textarea id="cIdentity" rows="2" placeholder="Immutable Identity String (age, features, hair, signature jewelry)..."></textarea>
-            <input id="cWardrobe" placeholder="Wardrobe variants (e.g. Gala Look: ... | Office Look: ...)" />
-            <div><button class="btn btn-gold" onclick="addCast()">+ Lock Character</button></div>
+            <textarea id="cIdentity" rows="2" placeholder="Locked face/look details (age, hair, features, jewelry)..."></textarea>
+            <input id="cWardrobe" placeholder="Outfits (e.g. Gala Look: ... | Everyday Look: ...)" />
+            <div><button class="btn btn-gold" onclick="addCast()">+ Save &amp; Lock Character</button></div>
           </div>
           <div class="grid-2">
             ${cast.map(c => `
@@ -372,29 +586,29 @@
                   <span class="tag locked">● Locked</span>
                 </div>
                 <div class="mono-box">${c.identity}</div>
-                <div style="font-size:0.8rem;color:var(--muted);"><strong style="color:var(--text);">Wardrobe:</strong> ${c.wardrobe}</div>
+                <div style="font-size:0.8rem;color:var(--muted);"><strong style="color:var(--text);">Outfits:</strong> ${c.wardrobe}</div>
                 <div class="form-row">
-                  <button class="btn btn-gold" onclick="copyText(\`${c.identity.replace(/`/g,'')}\`, 'Identity string copied!')">Copy Identity</button>
+                  <button class="btn btn-gold" onclick="copyText(\`${c.identity.replace(/`/g,'')}\`, 'Character look copied!')">Copy Look</button>
                   <button class="btn btn-danger" onclick="delCast('${c.id}')">Remove</button>
                 </div>
               </div>`).join('')}
           </div>`;
       } else if (currentView === 'locations') {
         root.innerHTML = `
-          <div class="kicker">Screen 03 · Locations &amp; Props Locker</div>
+          <div class="kicker">Step 3 · Zero-Drift Rooms</div>
           <h1>${s.title} — Rooms &amp; Props</h1>
-          <div class="subtitle">Keep camera angles, lighting locks, and "Do-Not-Drift" rules permanent across episodes.</div>
+          <div class="subtitle">Lock lighting, camera angle, and "Do-Not-Drift" rules so every room looks identical in Episode 1 and Episode 20.</div>
           <div class="form-bar">
             <div class="form-row">
-              <input id="lName" placeholder="Location or prop name" />
+              <input id="lName" placeholder="Room or prop name" />
               <select id="lType" style="max-width:160px;">
                 <option value="Location">Location</option>
                 <option value="Prop">Prop</option>
               </select>
             </div>
-            <textarea id="lLock" rows="2" placeholder="Lighting & camera lock description..."></textarea>
-            <input id="lRules" placeholder="Do-Not-Drift rules (e.g. Keep desk on left, no daylight)" />
-            <div><button class="btn btn-gold" onclick="addLoc()">+ Lock Location / Prop</button></div>
+            <textarea id="lLock" rows="2" placeholder="Describe the room/prop lighting and camera angle..."></textarea>
+            <input id="lRules" placeholder="Do-Not-Drift rules (e.g. Keep desk on left, no bright daylight)" />
+            <div><button class="btn btn-gold" onclick="addLoc()">+ Lock Room / Prop</button></div>
           </div>
           <div class="grid-2">
             ${locs.map(l => `
@@ -413,23 +627,23 @@
           </div>`;
       } else if (currentView === 'builder') {
         root.innerHTML = `
-          <div class="kicker">Screen 04 · Episode Shot Builder</div>
-          <h1>One-Click Prompt Export</h1>
-          <div class="subtitle">Pick your locked cast + location, type the action, and copy a ready-to-generate prompt.</div>
+          <div class="kicker">Step 4 · Episode Builder</div>
+          <h1>Copy &amp; Generate Prompt</h1>
+          <div class="subtitle">Pick your characters and room, write what happens in 1–2 lines, then copy the finished prompt straight into Kling, Google Flow, or Runway.</div>
           <div class="form-bar">
             <div class="form-row">
               <input id="shEp" placeholder="Episode (e.g. Ep. 2 — The Basement Gate)" />
               <select id="shLoc">
-                <option value="">— No Location / Prop —</option>
+                <option value="">— No Room / Prop —</option>
                 ${locs.map(l => `<option value="${l.id}">${l.name} (${l.type})</option>`).join('')}
               </select>
             </div>
-            <div style="font-size:0.78rem;color:var(--muted);">Select Cast in Shot:</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Who is in this shot?</div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               ${cast.map(c => `<label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;background:var(--card-elevated);padding:6px 10px;border-radius:7px;border:1px solid var(--border);cursor:pointer;"><input type="checkbox" class="shCastChk" value="${c.id}" /> ${c.name}</label>`).join('')}
             </div>
-            <textarea id="shAction" rows="2" placeholder="Action / dialogue (1–2 punchy lines)..."></textarea>
-            <div><button class="btn btn-gold" onclick="addShot()">⚡ Assemble &amp; Save Shot</button></div>
+            <textarea id="shAction" rows="2" placeholder="What happens in this scene? (1–2 punchy lines)"></textarea>
+            <div><button class="btn btn-gold" onclick="addShot()">⚡ Build &amp; Save Shot</button></div>
           </div>
           <div style="display:flex;flex-direction:column;gap:16px;">
             ${shots.map(sh => {
@@ -439,39 +653,82 @@
                   <div class="card-top">
                     <div class="card-title">${sh.episode}</div>
                     <select onchange="setShotStatus('${sh.id}', this.value)" style="padding:4px 8px;font-size:0.74rem;">
-                      ${['Draft', 'Generated', 'Drift Check Passed'].map(st => `<option ${sh.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      ${['Ready to Generate', 'Draft', 'Generated', 'Drift Check Passed'].map(st => `<option ${sh.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                     </select>
                   </div>
                   <div class="mono-box">${prompt}</div>
                   <div class="form-row">
-                    <button class="btn btn-gold" onclick="copyText(\`${prompt.replace(/`/g,'')}\`, 'Full shot prompt copied!')">Copy Full Prompt</button>
-                    <button class="btn btn-danger" onclick="delShot('${sh.id}')">Delete Shot</button>
+                    <button class="btn btn-gold" onclick="copyText(\`${prompt.replace(/`/g,'')}\`, 'Full prompt copied!')">Copy Full Prompt</button>
+                    <button class="btn btn-danger" onclick="delShot('${sh.id}')">Delete</button>
                   </div>
                 </div>`;
             }).join('')}
+          </div>`;
+      } else if (currentView === 'tools') {
+        root.innerHTML = `
+          <div class="kicker">Growth &amp; Mindset Tools</div>
+          <h1>Inspo, Flop Fix &amp; Reality Check</h1>
+          <div class="subtitle">Free starter versions of your Showrunner OS tools—ready to connect to the Gemini API once real users hit your waitlist.</div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-top">
+                <div class="card-title">Inspo → Original Show</div>
+                <span class="tag gold">V2 AI Ready</span>
+              </div>
+              <div style="font-size:0.84rem;color:var(--muted);">Describe a creator vibe you like (pacing, lighting, emotion) and get a 100% original concept template—no copying.</div>
+              <input id="inspoInput" placeholder="e.g. Fast cuts, moody luxury thriller, cliffhangers" />
+              <button class="btn btn-gold" onclick="runInspoHelper()">Generate Starter Concept</button>
+              <div class="mono-box" id="inspoOut">Your original series concept will appear here...</div>
+            </div>
+            <div class="card">
+              <div class="card-top">
+                <div class="card-title">"Why It Flopped" Hook Fix</div>
+                <span class="tag gold">V2 AI Ready</span>
+              </div>
+              <div style="font-size:0.84rem;color:var(--muted);">Paste your weak opening line or drop-off second to get a sharper Version 2 hook checklist.</div>
+              <input id="flopInput" placeholder="e.g. Hey guys welcome back to episode 2..." />
+              <button class="btn btn-gold" onclick="runFlopFix()">Fix My Hook</button>
+              <div class="mono-box" id="flopOut">Your fixed V2 hook will appear here...</div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px;border-color:rgba(212,175,55,0.35);">
+            <div class="card-top">
+              <div class="card-title">Reality Check — Anti-Quit Engine</div>
+              <span class="tag locked">● Active</span>
+            </div>
+            <div style="font-size:0.88rem;color:#E2E2EA;">
+              Most creators quit right before the algorithm trusts them. <strong>MrBeast</strong> uploaded from <strong>February 2012 to January 2017</strong> — nearly <strong>5 years</strong> — before his breakout hit. Low views on Episode 1 are data, not failure.
+            </div>
+            <div class="meta-row">
+              <span>Current Streak: <strong style="color:var(--gold);">${db.streak} Days</strong></span>
+              <span>Rule: Improve 1% on every single upload.</span>
+            </div>
           </div>`;
       }
     }
 
     function addSeries() {
       const title = document.getElementById('newSeriesTitle').value.trim();
-      const genre = document.getElementById('newSeriesGenre').value.trim() || 'Original Series';
-      const styleLock = document.getElementById('newSeriesStyle').value.trim() || 'Cinematic semi-realistic lighting, 35mm grain';
-      if (!title) return toast('Enter a series title first');
+      if (!title) return toast('Enter a show title first');
       const id = 's-' + Date.now();
-      db.series.push({ id, title, genre, aspect: '9:16 Vertical', styleLock });
-      db.activeSeriesId = id; saveDB(); render(); toast('Series created!');
+      db.series.unshift({
+        id, source: 'My Original Show', title,
+        genre: document.getElementById('newSeriesGenre').value.trim() || 'Original Series',
+        aspect: '9:16 Vertical',
+        styleLock: document.getElementById('newSeriesStyle').value.trim() || 'Cinematic semi-realistic lighting, 35mm grain'
+      });
+      db.activeSeriesId = id; saveDB(); render(); toast('Show created!');
     }
     function addCast() {
       const name = document.getElementById('cName').value.trim();
       const identity = document.getElementById('cIdentity').value.trim();
-      if (!name || !identity) return toast('Add name and identity string');
+      if (!name || !identity) return toast('Add name and locked look details');
       db.cast.push({
         id: 'c-' + Date.now(), seriesId: db.activeSeriesId, name,
         role: document.getElementById('cRole').value.trim() || 'Supporting',
         voice: document.getElementById('cVoice').value.trim() || 'Neutral',
         identity,
-        wardrobe: document.getElementById('cWardrobe').value.trim() || 'Default look'
+        wardrobe: document.getElementById('cWardrobe').value.trim() || 'Default outfit'
       });
       saveDB(); render(); toast('Character locked!');
     }
@@ -479,29 +736,45 @@
     function addLoc() {
       const name = document.getElementById('lName').value.trim();
       const lock = document.getElementById('lLock').value.trim();
-      if (!name || !lock) return toast('Add name and lock description');
+      if (!name || !lock) return toast('Add name and room description');
       db.locations.push({
         id: 'l-' + Date.now(), seriesId: db.activeSeriesId, name,
         type: document.getElementById('lType').value,
         lock,
-        rules: document.getElementById('lRules').value.trim() || 'Maintain consistent geometry and lighting.'
+        rules: document.getElementById('lRules').value.trim() || 'Keep lighting and camera angle consistent.'
       });
-      saveDB(); render(); toast('Location/Prop locked!');
+      saveDB(); render(); toast('Room locked!');
     }
     function delLoc(id) { db.locations = db.locations.filter(l => l.id !== id); saveDB(); render(); }
     function addShot() {
-      const episode = document.getElementById('shEp').value.trim() || 'New Episode Shot';
       const action = document.getElementById('shAction').value.trim();
-      if (!action) return toast('Describe the shot action');
+      if (!action) return toast('Write what happens in the scene');
       const castIds = Array.from(document.querySelectorAll('.shCastChk:checked')).map(el => el.value);
       db.shots.unshift({
-        id: 'sh-' + Date.now(), seriesId: db.activeSeriesId, episode,
-        castIds, locId: document.getElementById('shLoc').value, action, status: 'Draft'
+        id: 'sh-' + Date.now(), seriesId: db.activeSeriesId,
+        episode: document.getElementById('shEp').value.trim() || 'New Episode Shot',
+        castIds, locId: document.getElementById('shLoc').value, action, status: 'Ready to Generate'
       });
-      saveDB(); render(); toast('Shot prompt assembled!');
+      saveDB(); render(); toast('Shot prompt built!');
     }
     function setShotStatus(id, st) { const s = db.shots.find(x => x.id === id); if (s) { s.status = st; saveDB(); toast(`Status: ${st}`); } }
     function delShot(id) { db.shots = db.shots.filter(x => x.id !== id); saveDB(); render(); }
+    function runInspoHelper() {
+      const v = document.getElementById('inspoInput').value.trim() || 'moody drama with fast cliffhangers';
+      document.getElementById('inspoOut').textContent =
+`ORIGINAL CONCEPT TEMPLATE (Inspired by: ${v})
+• Hook Formula: Start in the middle of a conflict in the first 1.5 seconds.
+• Visual Lock: 2 recurring rooms + 1 signature prop so faces never drift.
+• Episode Arc: Mystery introduced (0–3s) → Tension twist (10–15s) → Unanswered cliffhanger (end).`;
+    }
+    function runFlopFix() {
+      const v = document.getElementById('flopInput').value.trim() || 'slow intro';
+      document.getElementById('flopOut').textContent =
+`DIAGNOSIS for "${v}":
+• Issue: Slow opening gives viewers time to scroll away in under 2 seconds.
+• V2 Fixed Hook: "Nobody was supposed to open that envelope — until I saw my name on it."
+• Rule: Cut all greetings. Start on the reaction, not the explanation.`;
+    }
 
     render();
   </script>
